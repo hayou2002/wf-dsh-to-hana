@@ -1,0 +1,114 @@
+{
+  "workflow": "wf-hana-to-dsh",
+  "title": "Hana 应用移植到 DSH",
+  "route": "把 Hana 应用/卡片/工具移植成 DSH 插件、评估移植可行性、继续维护已移植版本",
+  "status": "active",
+  "created": "2026-12-01",
+  "updated": "2026-12-02",
+  "system": [
+    {
+      "name": "Node.js",
+      "purpose": "运行 Hana App 盘点脚本、DSH 插件测试与验证",
+      "install": "安装 Node.js 22.19+ 或 24+",
+      "check": "node -v"
+    },
+    {
+      "name": "Hana 桌面版",
+      "purpose": "读取 Hana App 源码、manifest、卡片与 App 数据边界",
+      "install": "从官方渠道安装 Hana",
+      "check": "确认 <HANA_HOME>/apps 可读"
+    },
+    {
+      "name": "DeepSeek Harness 桌面版 CLI",
+      "purpose": "把移植后的插件装进 profile 并验证真实加载",
+      "install": "随 DSH 桌面版安装，路径使用 <DSH 安装目录>\\resources\\runtime\\cli\\bin\\dsh.cmd",
+      "check": "dsh.cmd --version"
+    }
+  ],
+  "sources": [
+    {
+      "name": "wf-dsh-plugin",
+      "mode": "reference",
+      "source": {
+        "kind": "local",
+        "label": "本机目录",
+        "root": "shared",
+        "rel": "wf-dsh-plugin"
+      },
+      "recorded": "2026-12-02",
+      "uses": "阶段 3-8：DSH 骨架、Host/Client 实现、三层验证、打包发布",
+      "digest": "sha256:d7f7d201accd6801419a498b527c440ba7aeb190b90a38c32650fd8615290fee",
+      "files": {
+        "references/environment.md": "sha256:bdf2399df6219d5115ce06424f06ccfee350e00096463541353c8b2b74a95157",
+        "references/habits.md": "sha256:001e6be5bb3df08050ed51f72159115a9ad5a1431561b5ae5f9a24e1de47400e",
+        "references/playbook.md": "sha256:dc33270e155db56ec041f3ecbc2fba856a0690e6cd6d0bc1397ed8c2bffa19dd",
+        "scripts/check-env.mjs": "sha256:2ff5aa6b535965e8aab26808aedff46088ea846dbe4b48748c8868080872d119",
+        "SKILL.md": "sha256:b8e956b56771753887de23e245939f3f43484a6284b66b100ce366a5b0bcd43c",
+        "sources.json": "sha256:091586eda01f36cdff7d12c36314a140798ced6bb76d112b0d970afcd058f541",
+        "vendor/dsh-plugin-authoring/ENTRY.md": "sha256:e823d8ac979406e007125d991d752b2f83462f88bfb357c14c64662c8b5121a4",
+        "vendor/dsh-plugin-authoring/references/checklist.md": "sha256:7c4902df332c4175b71c944cc8f48c4d565dc1853d7b928a681d878b14700504",
+        "vendor/dsh-plugin-authoring/references/contracts.md": "sha256:d961a6e2a4d7e4900483624e5e153b40f0a31aef1d0c331dae7063e404c8951e",
+        "vendor/dsh-plugin-authoring/references/pitfalls.md": "sha256:e3ac5f0cec3748d54fa7271cf84727eff823e87b314e0db519ba8a2d39290fb3",
+        "vendor/dsh-plugin-authoring/references/publish.md": "sha256:f5ac66d6cf27883998063b9addb82faf2333eefa02c76195e1eee6cb5e8265b5",
+        "vendor/dsh-plugin-authoring/template/.github/workflows/verify.yml": "sha256:f62a0463fe49bdc1b43b54fa253719c0c687f6565d318c6caef234980db2d01b",
+        "vendor/dsh-plugin-authoring/template/.gitignore": "sha256:be1370a1d6367bc79d1374ce8201201fc4d353b59c2f86f60790741fc545e99f",
+        "vendor/dsh-plugin-authoring/template/AGENTS.md": "sha256:98e63f5bb0e737108e34c3391a5a0e3701caecafe1474f204423bb95a5b894db",
+        "vendor/dsh-plugin-authoring/template/CHANGELOG.md": "sha256:eae11296d43553ce506eeaef547f1d406ec6e269e1b9f50db8570b1840436f42",
+        "vendor/dsh-plugin-authoring/template/cordis.patch.yml": "sha256:da5f8121b320b451db40a48e3fa337a62edc8539061e546135553995b577887b",
+        "vendor/dsh-plugin-authoring/template/icon.svg": "sha256:61198c8d2fdd19f96ebf82e11a96b8699006a012cea65f42c6999882f1b5b06c",
+        "vendor/dsh-plugin-authoring/template/index.mjs": "sha256:c59aff0f267c823bb9452c38bd1e1b3b4e606ef28d4e56bb5fb5f6d38a641459",
+        "vendor/dsh-plugin-authoring/template/lib/client.js": "sha256:e782f8fe7a233cdd1aa8b030d58c404c6aab39af46c3c65a3752aa35da9a89be",
+        "vendor/dsh-plugin-authoring/template/LICENSE": "sha256:82632c7e8895662c835ad8749f7a06c383a40fe680b877ec35733c364d6dccbe",
+        "vendor/dsh-plugin-authoring/template/locale/en.json": "sha256:16447c5229c9b5feb15812b371d9f9134d3febcca4590981e9b3817eb386811c",
+        "vendor/dsh-plugin-authoring/template/locale/zh.json": "sha256:52a66f38a7234b336f984983e09215dd8856e12c654887a017c13cf474c8e3b5",
+        "vendor/dsh-plugin-authoring/template/package.json": "sha256:dd2a0d9d1757270d847172608191b41a3761641950e6d4eca51980560c5820a8",
+        "vendor/dsh-plugin-authoring/template/README.md": "sha256:7c8ce115f7ab1eb0f2c885886fd952bf53c439c27a454cae484f8df7be3fe30e",
+        "vendor/dsh-plugin-authoring/template/README_EN.md": "sha256:83b14047cf9d8877de0cd9d41be6456a7674deeea59c8212d5716e0ae947fb37",
+        "vendor/dsh-plugin-authoring/template/test/verify.mjs": "sha256:f71842a17bfd71d52224c6a6c6d458a925b1b3b4029811a8c13075b297f0fc10",
+        "vendor/dsh-plugin-authoring/template/tools/publish-to-github.mjs": "sha256:1903b9d34680c490b91be97707e0c7c6d1f47733f632022074f46eb5e4589ad8",
+        "vendor/dsh-plugin-authoring/template/tools/real-ui-check.mjs": "sha256:6745097441cf2b1d0d66f478939f6c2ecc50942ae36bacfacc64369e652e0c4d",
+        "vendor/dsh-plugin-authoring/tools/new-plugin.mjs": "sha256:1810f0dd32b3ea04f89956c67da46da7c923d666cd7d72eeb8dd8794dd93fcd4",
+        "vendor/dsh-plugin-authoring/tools/validate-skill.mjs": "sha256:20f5ca59b1e39926e5064c72d0259718115ec1e393e259204554b9294a09c148",
+        "vendor/dsh-plugin-authoring/workflow/recon.workflow.js": "sha256:15e1ac3b4d0bb1644914c0792a0430eae810b211d7c3e90a3ba55b006f36f258"
+      }
+    },
+    {
+      "name": "wf-hana-app",
+      "mode": "reference",
+      "source": {
+        "kind": "local",
+        "label": "本机目录",
+        "root": "shared",
+        "rel": "wf-hana-app"
+      },
+      "recorded": "2026-12-02",
+      "uses": "阶段 1-2：确认 Hana 侧入口、卡片行为与 App 数据边界",
+      "digest": "sha256:cecfddd928229d72209c59e5dc5f849be8db523119f8b3584944d003f458ac00",
+      "files": {
+        ".gitignore": "sha256:13de9c41741a0f623fd6e74934e7372c3a8c6f0544cfe1a71112c85c6edd5405",
+        "assets/readme/hero.svg": "sha256:79cb39fdd660f11861c8837dfa733515d7a74074ef5ff9158df88f1d81cc22b2",
+        "LICENSE": "sha256:f435b27ecc295bf62191ae26ea5eeb292c7cf864a15a52406fb38ff83c4c0c22",
+        "README.md": "sha256:97cfaa654f78af2b6b77af31b909a723e558940300c3ee36f4ff0ed003860e38",
+        "references/environment.md": "sha256:b5ed27c1f5640d579bbd1fa38aa4530eff0c2ef95ac3b7daa50a8cfe0df4efb8",
+        "references/habits.md": "sha256:17f80660dec473bcffd70186d7f012ced4e7fc24e1a418f2fd102dff550f9957",
+        "references/playbook.md": "sha256:0e82579948bc3e33c264b8d4ab0b77ee6adc5a466aadd9278f972aa9ed2653e8",
+        "references/sdk-capability-table.md": "sha256:d001a2be7d2369b3a5f907cc92931d75af03a4d8e554714888bc021e4d3fae47",
+        "SKILL.md": "sha256:4b035742ff4cc579e5099e1e47701eb29b649d0abb7d5872e62d63032309d388",
+        "sources.json": "sha256:150a7db8630c75cc43e7262d66c3bfb0836be6417d8b494f00fba374c9623884"
+      }
+    }
+  ],
+  "env_digest": "d9328639c0afd1e739df30bb8144566a46d53028448183178fd4db365eee1d2f",
+  "scripts": [
+    {
+      "name": "port_plan",
+      "purpose": "Hana App 到 DSH 插件的只读盘点与移植计划验收",
+      "kind": "helper",
+      "lang": "node",
+      "entry": "scripts/port-plan.mjs",
+      "test": "",
+      "target": "",
+      "last_verified": "2026-12-01"
+    }
+  ]
+}

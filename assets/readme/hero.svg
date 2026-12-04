@@ -1,39 +1,67 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="1200" height="460" role="img" aria-labelledby="hero-title hero-desc">
-  <title id="hero-title">wf-dsh-to-hana 工作流示意</title>
-  <desc id="hero-desc">把 DSH 插件逐项移植成 Hana 扩展应用；先盘清源插件，再按 Hana 契约重做</desc>
-  <defs>
-    <clipPath id="frame"><rect width="1200" height="460" rx="28"/></clipPath>
-    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#D8D0C1" opacity="0.42"/></pattern>
-  </defs>
-  <g clip-path="url(#frame)">
-    <rect width="1200" height="460" fill="#F6F2E9"/>
-    <rect width="1200" height="460" fill="url(#dots)"/>
-    <path d="M0 404 C 180 374, 340 430, 540 406 S 900 372, 1200 412 L1200 460 L0 460 Z" fill="#EEE7DA" opacity="0.72"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-labelledby="hero-title hero-desc">
+  <title id="hero-title">wf-hana-to-dsh 工作流示意</title>
+  <desc id="hero-desc">把 Hana App 的行为合同逐项映射到 DSH 插件：审计源 App、定能力对照、搭骨架、移植 Host 与界面、三层验证、打包交付。</desc>
+  <rect width="1200" height="340" rx="24" fill="#F4F2EE"/>
+  <rect x="1" y="1" width="1198" height="338" rx="23" fill="none" stroke="#E3DED4"/>
 
-    <rect x="62" y="56" width="236" height="32" rx="16" fill="#E7ECE5"/>
-    <circle cx="80" cy="72" r="4.5" fill="#2F5D50"/>
-    <text x="94" y="77" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="650" letter-spacing="1.5" fill="#2F5D50">WORKFLOW · 插件移植</text>
+  <g font-family="-apple-system, 'Segoe UI', 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+    <rect x="70" y="54" width="212" height="30" rx="15" fill="#E6E9E3"/>
+    <circle cx="88" cy="69" r="4.5" fill="#3E5A4E"/>
+    <text x="102" y="75" font-size="15" letter-spacing="1.4" fill="#3E5A4E">MIGRATION · 行为合同</text>
 
-    <text x="60" y="162" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="62" font-weight="760" letter-spacing="-1.6" fill="#2B2822">wf-dsh-to-hana</text>
-    <text x="62" y="209" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="27" font-weight="520" fill="#47423B">把 DSH 插件逐项移植成 Hana 扩展应用</text>
-    <text x="62" y="246" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="27" font-weight="520" fill="#47423B">先盘清源插件，再按 Hana 契约重做</text>
-    <text x="62" y="286" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" fill="#777064">不搬源码，按能力映射</text>
-    <rect x="62" y="316" width="158" height="44" rx="12" fill="#FFFDF8" stroke="#DDD5C8"/><circle cx="80" cy="338" r="4" fill="#2F5D50"/><text x="92" y="343" font-size="14" font-weight="600" fill="#47423B">源侧审计</text><rect x="232" y="316" width="158" height="44" rx="12" fill="#FFFDF8" stroke="#DDD5C8"/><circle cx="250" cy="338" r="4" fill="#2F5D50"/><text x="262" y="343" font-size="14" font-weight="600" fill="#47423B">三层验证</text><rect x="402" y="316" width="158" height="44" rx="12" fill="#FFFDF8" stroke="#DDD5C8"/><circle cx="420" cy="338" r="4" fill="#2F5D50"/><text x="432" y="343" font-size="14" font-weight="600" fill="#47423B">真装真调用</text>
-    <text x="62" y="416" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#8A8377">v0.0.1 · 2026-12-04 · 先计划 · 再执行 · 有证据才交付</text>
+    <text x="68" y="152" font-size="56" font-weight="700" fill="#20241F">wf-hana-to-dsh</text>
+    <text x="70" y="198" font-size="22" fill="#5E645B">把 Hana App 移植成 DSH 原生插件</text>
+    <text x="70" y="238" font-size="18" fill="#7B8176">先审计，再逐项映射；不静默丢功能</text>
 
-    <rect x="666" y="38" width="490" height="384" rx="20" fill="#F1ECE2" stroke="#DAD2C5"/>
-    <rect x="667" y="39" width="488" height="53" rx="19" fill="#FFFDF8"/>
-    <rect x="667" y="74" width="488" height="18" fill="#FFFDF8"/>
-    <rect x="690" y="50" width="30" height="30" rx="9" fill="#2F5D50"/>
-    <path d="M699 58h12v14h-12z M702 61h6 M702 65h6 M702 69h4" stroke="#FFFDF8" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-    <text x="732" y="71" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="19" font-weight="700" fill="#2B2822">wf-dsh-to-hana</text>
-    <circle cx="1040" cy="65" r="3" fill="#2F5D50"/>
-    <text x="1050" y="70" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#777064">v0.0.1</text>
+    <g transform="translate(70 266)">
+      <rect width="160" height="44" rx="12" fill="#FFFDF8" stroke="#DCD5C8"/>
+      <text x="18" y="28" font-size="14" font-weight="600" fill="#47423B">源 App 盘点</text>
+      <rect x="172" width="160" height="44" rx="12" fill="#FFFDF8" stroke="#DCD5C8"/>
+      <text x="190" y="28" font-size="14" font-weight="600" fill="#47423B">能力对照表</text>
+      <rect x="344" width="160" height="44" rx="12" fill="#FFFDF8" stroke="#DCD5C8"/>
+      <text x="362" y="28" font-size="14" font-weight="600" fill="#47423B">真装真触发</text>
+    </g>
 
-    <rect x="690" y="104" width="442" height="32" rx="16" fill="#FFFDF8" stroke="#DAD2C5"/>
-    <text x="708" y="125" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#8A8377">当前阶段</text>
-    <text x="778" y="125" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#2F5D50">能力分档</text>
-    <rect x="690" y="152" width="442" height="44" rx="10" fill="#FFFDF8" stroke="#DDD5C8"/><circle cx="714" cy="174" r="12" fill="#E7ECE5"/><text x="714" y="179" font-size="12" font-weight="700" text-anchor="middle" fill="#2F5D50">1</text><text x="738" y="179" font-size="15" font-weight="600" fill="#47423B">审计源插件</text><text x="1116" y="179" font-size="12" text-anchor="end" fill="#8A8377">步骤</text><rect x="690" y="202" width="442" height="44" rx="10" fill="#FFFDF8" stroke="#DDD5C8"/><circle cx="714" cy="224" r="12" fill="#E7ECE5"/><text x="714" y="229" font-size="12" font-weight="700" text-anchor="middle" fill="#2F5D50">2</text><text x="738" y="229" font-size="15" font-weight="600" fill="#47423B">能力分档</text><text x="1116" y="229" font-size="12" text-anchor="end" fill="#8A8377">步骤</text><rect x="690" y="252" width="442" height="44" rx="10" fill="#FFFDF8" stroke="#DDD5C8"/><circle cx="714" cy="274" r="12" fill="#E7ECE5"/><text x="714" y="279" font-size="12" font-weight="700" text-anchor="middle" fill="#2F5D50">3</text><text x="738" y="279" font-size="15" font-weight="600" fill="#47423B">Hana 契约</text><text x="1116" y="279" font-size="12" text-anchor="end" fill="#8A8377">步骤</text><rect x="690" y="302" width="442" height="44" rx="10" fill="#FFFDF8" stroke="#DDD5C8"/><circle cx="714" cy="324" r="12" fill="#E7ECE5"/><text x="714" y="329" font-size="12" font-weight="700" text-anchor="middle" fill="#2F5D50">4</text><text x="738" y="329" font-size="15" font-weight="600" fill="#47423B">骨架实现</text><text x="1116" y="329" font-size="12" text-anchor="end" fill="#8A8377">步骤</text><rect x="690" y="352" width="442" height="44" rx="10" fill="#FBF3DD" stroke="#D9A441"/><circle cx="714" cy="374" r="12" fill="#F3E9C8"/><text x="714" y="379" font-size="12" font-weight="700" text-anchor="middle" fill="#8A4D0C">5</text><text x="738" y="379" font-size="15" font-weight="600" fill="#47423B">验证交付</text><text x="1116" y="379" font-size="12" text-anchor="end" fill="#8A8377">交付</text>
-    <text x="690" y="410" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#8A8377">workflow · constrained · file-governed</text>
+    <text x="70" y="332" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#8A8377">审计 · 映射 · 骨架 · 移植 · 验证 · 交付</text>
+  </g>
+
+  <g transform="translate(700 34)" font-family="-apple-system, 'Segoe UI', 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+    <rect width="440" height="272" rx="20" fill="#EDE9E1" stroke="#D9D2C5"/>
+    <rect x="1" y="1" width="438" height="52" rx="19" fill="#FFFDF8"/>
+    <rect x="20" y="14" width="26" height="26" rx="8" fill="#3E5A4E"/>
+    <path d="M27 21v12m0 0-4-4m4 4 4-4" stroke="#FFFDF8" stroke-width="1.6" stroke-linecap="round"/>
+    <text x="58" y="33" font-size="17" font-weight="700" fill="#2B2822">port-plan.json</text>
+    <text x="360" y="32" font-size="12" fill="#777064">逐项留证</text>
+
+    <g transform="translate(20 70)">
+      <rect width="400" height="52" rx="12" fill="#FFFDF8" stroke="#DDD5C8"/>
+      <text x="16" y="22" font-size="12" fill="#777064">Hana 能力</text>
+      <text x="16" y="41" font-size="14" font-weight="600" fill="#2B2822">模型工具 · 卡片</text>
+      <path d="M196 26h26m-5-5 5 5-5 5" fill="none" stroke="#8A8377" stroke-width="1.6" stroke-linecap="round"/>
+      <text x="238" y="22" font-size="12" fill="#777064">DSH 落点</text>
+      <text x="238" y="41" font-size="14" font-weight="600" fill="#2F5D50">tools.register</text>
+      <rect x="338" y="14" width="48" height="22" rx="11" fill="#E8F0EA"/>
+      <text x="362" y="29" font-size="11" text-anchor="middle" fill="#2F5D50">直接</text>
+
+      <rect y="64" width="400" height="52" rx="12" fill="#FFFDF8" stroke="#DDD5C8"/>
+      <text x="16" y="86" font-size="12" fill="#777064">Hana 能力</text>
+      <text x="16" y="105" font-size="14" font-weight="600" fill="#2B2822">HTML 卡片</text>
+      <path d="M196 90h26m-5-5 5 5-5 5" fill="none" stroke="#8A8377" stroke-width="1.6" stroke-linecap="round"/>
+      <text x="238" y="86" font-size="12" fill="#777064">DSH 落点</text>
+      <text x="238" y="105" font-size="14" font-weight="600" fill="#A87B1E">fence 渲染</text>
+      <rect x="338" y="78" width="48" height="22" rx="11" fill="#FBF3DD"/>
+      <text x="362" y="93" font-size="11" text-anchor="middle" fill="#7A5B18">替代</text>
+
+      <rect y="128" width="400" height="52" rx="12" fill="#FFFDF8" stroke="#DDD5C8"/>
+      <text x="16" y="150" font-size="12" fill="#777064">Hana 能力</text>
+      <text x="16" y="169" font-size="14" font-weight="600" fill="#2B2822">私有 Agent 目录</text>
+      <path d="M196 154h26m-5-5 5 5-5 5" fill="none" stroke="#8A8377" stroke-width="1.6" stroke-linecap="round"/>
+      <text x="238" y="150" font-size="12" fill="#777064">DSH 落点</text>
+      <text x="238" y="169" font-size="14" font-weight="600" fill="#8A4D3E">无公开入口</text>
+      <rect x="338" y="142" width="48" height="22" rx="11" fill="#F6E3DD"/>
+      <text x="362" y="157" font-size="11" text-anchor="middle" fill="#8A4D3E">阻塞</text>
+
+      <text x="16" y="214" font-size="12" fill="#777064">阶段 2、3、7 停点：确认范围 · 界面与数据边界 · 用户实际点一次</text>
+    </g>
   </g>
 </svg>

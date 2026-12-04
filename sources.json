@@ -84,9 +84,9 @@
       },
       "recorded": "2026-12-04",
       "uses": "阶段 3-8：Hana App 骨架、卡片、打包、验证与发布",
-      "digest": "sha256:0902338486c4e4e8cf37e28d133154882d13c685fcf306781e27bae948655be9",
+      "digest": "sha256:f813c55b515447a0883675d79afa319e5e205fc7b0b286e2dc9b5766364e07af",
       "files": {
-        "assets/readme/hero.svg": "sha256:8d386f49dc5d1e1c6e26fa24242ce838df242983d54cce3385b2272ced5f0ec9",
+        "assets/readme/hero.svg": "sha256:0adebe796cbf91f8796bcff5a36daeae22123022b4817fdf95a90d207cfb2009",
         "references/aftercare.md": "sha256:c7e5018b5e9cf87d2312fff565fa6a7b501049816454e95fa14445f17bb7540f",
         "references/environment.md": "sha256:87557b776f6dc5806410cfd71088efc40b0c559499fa55be97d036b7451bbcb7",
         "references/habits-patching.md": "sha256:5272211c54c03357cf723fa9fc22c855bc77181d1347131bb8907904f6f37ed1",

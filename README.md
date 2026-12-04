@@ -1,72 +1,83 @@
-# wf-hana-to-dsh
+# wf-dsh-to-hana
 
-![wf-hana-to-dsh 工作流示意:把 Hana App 的行为合同逐项映射到 DSH 插件](assets/readme/hero.svg)
+> 当前版本：`0.0.1`（2026-12-04）
 
-把「Hana 里能用的一个 App」变成「DSH 里能安装、能打开、模型能真正调用的一个原生插件」。
+![wf-dsh-to-hana 工作流示意:先盘清 DSH 插件，再逐项映射到 Hana 卡片与工具，最后真装真调用](assets/readme/hero.svg)
 
-移植单位是**行为合同**：模型看到什么工具、用户看到什么入口、数据存到哪里、触发后产生什么结果。
-卡片像素和宿主 DOM 只在目标 DSH 能承接时参考，不能照搬。也不在 DSH 背后偷偷常驻一个 Hana。
+把 **DSH 插件**移植成 **Hana（Open Hanako）扩展应用**时先走这条。
 
-这不是把 Electron 目录复制过去。能力对照先读 [`references/porting-matrix.md`](references/porting-matrix.md)。
+核心不是「把 DSH 搬过去」，而是：先盘清 DSH 插件现在到底做什么，再按 Hana v2 的公开能力逐项重做，
+能接的接、能替代的替代、接不了的就明确标阻塞，最后在真实 Hana 里装一次、调用一次。
 
 ## 什么时候用
 
 整段按这里走：
 
-- 「把这个 Hana App / 卡片 / 工具搬到 DSH」「做成 DSH 插件」「评估能不能移植」
-- 已有 Hana 扩展，希望它在 DSH 里继续提供相同能力
-- 已经有一版移植，需要补齐能力、修安装后不可调用、做数据迁移或重新验收
+- 把这个 DSH 插件 / 功能搬到 Hana
+- 做成 Hana App / 卡片 / 设置页
+- 评估某个 DSH 插件能不能移植、要降级什么
+- 继续维护已经移植到 Hana 的版本
 
 不在这里：
 
 - 从零开发 Hana App → `wf-hana-app`
 - 与 Hana 无关的 DSH 插件 → `wf-dsh-plugin`
-- 只研究两边 SDK 的一个 API → 直接读对应 `references/`
-
-## 五条原则
-
-先审计后写码、逐能力映射、不静默丢功能、安装不等于可用、数据只迁不毁。
-完整规则见 [`SKILL.md` 的核心原则](SKILL.md#核心原则)。
+- 只查某个 SDK / 插件 API → 直接读对应 `references/`
 
 ## 八个阶段
 
-审计 → 映射 → 定契约 → 搭骨架 → 移 Host → 移界面 → 三层验证 → 打包交付。
-阶段 2、3、7 必须停下来给用户看；每一步的判据与停点见 [`SKILL.md` 的阶段表](SKILL.md#阶段)。
+| 阶段 | 做什么 | 产出 |
+| --- | --- | --- |
+| 1 审计 | 盘清 DSH 插件的包、工具、命令、路由、界面、数据和依赖 | 源审计 + 初始 `port-plan.json` |
+| 2 分档 | 每项能力分成直接、改写、替代、阻塞、降级 | 用户确认的能力对照表 |
+| 3 契约 | 定 Hana App 身份、入口、数据目录和验收 | 移植契约 |
+| 4 骨架 | 空 App 能装、能开、重启后还在 | 可安装空壳 |
+| 5 Host | 移植工具、命令、路由、存储、网络、事件 | 可调用、可落盘的后端 |
+| 6 界面 | 卡片、设置页、消息按钮、输入栏入口或浮层 | 真实 Hana 界面 |
+| 7 验证 | 单测、真实界面、安装重启、真实工具调用 | 验收记录 |
+| 8 交付 | 打包、迁移说明、回滚、发布 | 可安装 App + 覆盖清单 |
 
-## 只依赖两个工作流
+阶段 2、3、7 结束必须停下来给用户确认；阶段 7 证据不齐不算完成。
 
-- `wf-hana-app`：负责 Hana 侧的目标、卡片、设计下游和数据边界。
-- `wf-dsh-plugin`：负责 DSH 骨架、Host/Client、实现、验证和发布。
+## 能力怎么映射
 
-不在这里重复登记 `wf-design`、`wf-vibecode`、`wf-github-ops` 等下游技能。它们由上面两个工作流在各自阶段按需调用；否则同一件事会出现两条并行路径，版本漂移也会被重复计算。
+先读 [`references/porting-matrix.md`](references/porting-matrix.md)：
+
+- **直接**：两边有同类公开入口，改形状即可。
+- **改写**：入口存在，但对象形状、生命周期或返回格式要适配。
+- **替代**：目标入口不同，但 Hana 有能实现同一用户结果的机制。
+- **阻塞**：当前 Hana 没有可靠公开入口，不能假装可用。
+
+DSH 源侧契约见 [`references/dsh-source-notes.md`](references/dsh-source-notes.md)；
+Hana 目标侧契约见 [`references/hana-target-notes.md`](references/hana-target-notes.md)。
+
+## 三条硬边界
+
+1. **不做隐藏 DSH 运行时。** 不把 DSH 打包进 App，也不起隐藏进程转发。
+2. **不静默丢能力。** 每个能力都要有状态、缺口和证据。
+3. **安装不等于可用。** 必须在真实 Hana 里打开卡片、调用工具、重启后再验证。
 
 ## 自带工具
 
-```bash
-node scripts/port-plan.mjs scan  --app <Hana App 目录> --out audit.json --plan port-plan.json
-node scripts/port-plan.mjs check --plan port-plan.json --plugin <DSH 插件目录>
+```powershell
+node scripts/port-plan.mjs scan --plugin <DSH 插件目录> --out <work>\dsh-audit.json --plan <work>\port-plan.json
+node scripts/port-plan.mjs check --plan <work>\port-plan.json --app <Hana App 目录>
 ```
 
-只读源 App 和目标插件；只有显式传 `--out` / `--plan` 时才写 JSON。退出码：0 通过 / 1 有阻断 / 2 用法或环境错误 / 3 计划或路径疑似过时。
-
-## 参考
-
-- [`references/porting-matrix.md`](references/porting-matrix.md)：Hana 能力到 DSH 落点的逐项对照，标出必须实测和明确阻塞的部分。
-- [`references/dsh-contract-notes.md`](references/dsh-contract-notes.md)：DSH 插槽、工具、命令、路由和生命周期约束快照。
-- [`references/playbook.md`](references/playbook.md)：每阶段的接手、交出、判据、停点和失败处理。
-- [`references/habits.md`](references/habits.md)：红线与踩坑。
+`scan` 只读源插件，静态收集工具、命令、路由、slot、网络域名、事件和疑似密钥；结果只是起点，必须人工补 3–5 条核心流程。
+`check` 检查计划是否还有 `pending`、`degraded` / `blocked` 是否写清缺口、App 是否是 v2。
 
 ## 安装
 
-```bash
-npx skills add hayou2002/wf-hana-to-dsh
-```
+仓库地址待定；本地使用时把整个目录复制到技能目录即可。发布后再补 `npx skills add` 命令。
 
 ## 依赖
 
 - Node.js 22+
-- 可读的 Hana App 目录
-- 一台已安装 DSH 的机器
+- 可读的 DSH 插件源码或安装目录
+- 一台已安装 Hana 1.6.7+ 的机器
+- `wf-hana-app`（目标侧创建、打包、验证）
+- `wf-dsh-plugin`（源侧契约）
 
 ## 同系列
 

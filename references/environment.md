@@ -1,23 +1,23 @@
-# wf-hana-to-dsh 环境清单
+# wf-dsh-to-hana 环境清单
 
 > 由 wf-maker 生成，请勿手改；要改就改 `sources.json` 后重跑 `wf.py env`。
 
-更新时间：2026-12-02
+更新时间：2026-12-04
 
 ## 技能依赖
 
 | 技能 | 版本 | 关系 | 来源 | 安装方式 |
 | --- | --- | --- | --- | --- |
-| wf-dsh-plugin | 0.1.1 | 引用 | 本机目录 | 随本机技能目录同步（无上游仓库） |
-| wf-hana-app | 0.2.5 | 引用 | 本机目录 | 随本机技能目录同步（无上游仓库） |
+| wf-dsh-plugin | 0.0.1 | 引用 | 本机目录 | 随本机技能目录同步（无上游仓库） |
+| wf-hana-app | 0.0.1 | 引用 | 本机目录 | 随本机技能目录同步（无上游仓库） |
 
 ## 系统依赖
 
 | 依赖 | 用途 | 安装 / 检查 |
 | --- | --- | --- |
-| Node.js | 运行 Hana App 盘点脚本、DSH 插件测试与验证 | 安装：安装 Node.js 22.19+ 或 24+；检查：node -v |
-| Hana 桌面版 | 读取 Hana App 源码、manifest、卡片与 App 数据边界 | 安装：从官方渠道安装 Hana；检查：确认 <HANA_HOME>/apps 可读 |
-| DeepSeek Harness 桌面版 CLI | 把移植后的插件装进 profile 并验证真实加载 | 安装：随 DSH 桌面版安装，路径使用 <DSH 安装目录>\resources\runtime\cli\bin\dsh.cmd；检查：dsh.cmd --version |
+| Node.js | 运行 DSH 源插件盘点脚本、Hana App 打包与验证 | 安装：安装 Node.js 22.19+ 或 24+；检查：node -v |
+| Hana 桌面版 | 安装目标 App、打开卡片、验证工具调用与数据落盘 | 安装：从官方渠道安装 Hana 1.6.7+；检查：确认 <HANA_HOME>/apps 可读且能打开卡片 |
+| DeepSeek Harness（源插件目录） | 读取源插件源码或已安装目录，记录移植前的基线行为 | 安装：随 DSH 桌面版安装；源码目录或 <DSH_HOME>/profiles/<profile>/node_modules 可读；检查：确认源插件 package.json 与入口可读 |
 
 ## 自定义配置
 

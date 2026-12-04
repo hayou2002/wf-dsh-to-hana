@@ -1,56 +1,43 @@
-# Hana → DSH 移植习惯与红线
+# 习惯与红线
 
-每踩一次坑就往这里追加一条，写清「什么情况、怎么错、正确做法」。以下是这类移植最容易返工的地方。
+这份是唯一主清单。`SKILL.md` 只做节选；改这里要顺带核对那一处。
 
-## 一、先决定不做什么
+## 一、谁是准
 
-- **不默认做运行时桥。** 用隐藏 Hana 进程或 Electron 窗口去承载 DSH 插件，会把安装、崩溃、权限、升级和数据同步重新绑在一起。用户要求时先说明维护成本，再单独设计。
-- **不承诺不存在的宿主能力。** DSH 没有同名的消息按钮、管理卡片或受管运行时，就明确写 `blocked` 或 `degraded`，不要用假按钮或假提示绕过。
-- **不把 Hana 的 App 权限账本当 DSH 的安全边界。** DSH 插件没有同构的安装审核；权限和配置要在 Host 代码里重新实现并写进文档。
+1. DSH 源侧以 [dsh-source-notes.md](dsh-source-notes.md) 和目标版本的真实类型为准；Hana 目标侧以
+   [hana-target-notes.md](hana-target-notes.md) 和 `wf-hana-app` 的 SDK 能力表为准。
+2. 目标版本升级后先复核 `package.json`、运行时类型和真实 slot/contributes；不拿旧快照当永久 API。
+3. 具体写法交给 `wf-dsh-plugin`（源侧）和 `wf-hana-app`（目标侧）；本工作流只负责顺序、映射和验收。
 
-## 二、代码层硬规则
+## 二、不伪造
 
-- `__ModuleLoader__.load({ id })` 必须等于 `package.json.name`；不一致时浏览器半边不会加载。
-- Client 只平铺导出 `exports.apply` / `exports.inject`，不要 `export default`。
-- 所有使用 `ctx.<service>` 的地方先写进 `inject`；可选服务用 `ctx.get` 或延迟注入。
-- Host 服务在 `ctx.inject` 回调内使用；不要在 `apply` 开头把 `ctx.get('tools')` 的结果缓存成 `undefined`。
-- 所有注册都返回或接入注销器；不要只加不减，否则重启或重载后会重复出现。
-- Client 不依赖 CSS-module 哈希类名和 Hana 的 DOM 结构；用目标 DSH 的稳定 slot、`data-*` 和设计 token。
-- 自定义样式打 `data-plugin` / `data-plugin-css`，卸载时移除。
+4. 不做隐藏 DSH 运行时：不打包 DSH、不起隐藏进程、不把 DSH profile 当后端。
+5. 不伪造宿主能力：Hana 没有的顶栏按钮、原生话筒、composer API、自定义 ASR Provider，标阻塞。
+6. 不伪造安装成功：沙箱只写 `app-data/<appId>`，不能静默装技能或扩展。
+7. 不把「单测过」「打包过」「浏览器预览能开」说成「Hana 里能用」。
 
-## 三、卡片和界面
+## 三、能力与数据
 
-- **对话内卡片不是工具 renderer。** DSH 的工具结果渲染是受限枚举；需要视觉卡片时，Host 工具把内容写成 fence 文本，Client 注册对应 fence。
-- **卡片 iframe 要有沙箱和来源控制。** 不要把任意用户 HTML 以同源权限直接塞进宿主页面。
-- **管理页不是 Hana 卡片画布。** 设置页、主面板和侧栏面板是三套不同座位；先查目标版本实际声明了哪个。
-- **不要照搬固定尺寸。** Hana 卡片默认宽度和拖动假设在 DSH 不成立；窄宽度、空状态和关闭状态都要单独验证。
-- **消息按钮和输入栏按钮只在真实座位存在时注册。** 座位变化快，`ctx.slots.snapshot()` 比记忆可靠。
+8. 每个 DSH 能力都要在 `port-plan.json` 留一行；`degraded` 写清少了什么，`blocked` 写清原因。
+9. 数据只从 DSH 读，写进 Hana 的 `app-data/<appId>`；不写回 DSH，不读别的 App 私有目录。
+10. 迁移前先备份；迁移逻辑可重复执行；失败能回滚，不覆盖源数据。
+11. 工具的输入/输出形状按 Hana 改；参数 schema 可以保留，但不要沿用 DSH 的 renderer 假设。
 
-## 四、数据与迁移
+## 四、界面
 
-- Hana 的 App 数据目录只读。迁移前备份，迁移脚本要有 dry-run 和版本标记。
-- 不把 Hana 的 `app-data` 直接当 DSH 数据目录；两边目录语义不同。
-- 迁移失败时保留原数据和中间产物，不删除源文件，不用「重新装一次」掩盖问题。
-- 存储写入要原子；至少考虑进程中断、JSON 损坏和重复执行。
-- 不把密钥、token、cookie、真实会话内容写进 `port-plan.json`、截图或 README。
+12. 卡片优先：对话内结果、图表、对比、时间线都先做卡片，不先改宿主界面。
+13. 不复制 DSH 的 DOM、CSS-module 类名、内部包导入和未公开 slot；用 Hana 卡片变量和公开 contributes。
+14. 宿主界面补丁只在用户明确接受升级风险时做，并写清入口、影响和回滚。
+15. 窄画布放不下就减内容、拆卡片，不缩字号硬塞。
 
-## 五、验证纪律
+## 五、安全与清理
 
-- **安装成功不是验收。** 必须实际调用一个模型工具，并在真实 DSH 会话里看到结果。
-- **打开一张截图不是验收。** 要点击核心按钮，确认 Host 收到请求、状态变化、重开后仍保留。
-- **单元测试通过不是验收。** Client 半边、slot、profile 装载和权限都只能在真实宿主里验证。
-- **重启是必测项。** 持久数据、自动注册、事件监听和清理问题通常重启才暴露。
-- **卸载也要测。** 删除插件后检查残留节点、监听、定时器、子进程和重复注册。
+16. 密钥只在 Host 用；卡片、README、日志、`port-plan.json` 和截图只记「需要什么、放在哪」。
+17. 卸载时断事件、定时器、路由、子进程和卡片节点；不留端口和后台任务。
+18. Windows 下 App 自带 `skills/` 会锁目录；技能默认做成独立包，不塞进 App。
 
-## 六、Windows 与工具链
+## 六、交付
 
-- 使用桌面版自带 CLI 安装；PATH 上可能有另一个 `dsh` 版本。
-- PowerShell 下 `.ps1` 包装器可能被策略拦截，优先调用 `.cmd` 入口。
-- 路径含空格时用引号；不要在脚本里拼接未转义的用户输入。
-- 截图和日志里不出现真实用户名、绝对私有路径、token 或会话标题。
-
-## 七、本机 2026-12-01 实测补充
-
-- 当前 Hana `1.6.6`，DSH 桌面 `0.2.2-rc.5`；目标版本变化后先重核 slot、命令和路由契约。
-- 本机可用 DSH Host 服务包括 `tools`、`systemPrompt`、`llm`、`webServer`、`connection`、`commands`、`skills`、`storage`、`jobs`、`approval` 等，但**不代表每个服务都有全部方法**。
-- `dsh-hana-cards` 已经验证过：Host 工具返回 `hana-card` fence，Client 注册 `conversation.chat.markdown.fence` 渲染；这是可复用的卡片落点。
+19. 没有真实 Hana 安装、重启、工具调用和卡片打开证据，不写「移植完成」。
+20. 没有跑过的检查写「未验证」，不用「应该没问题」「看起来正常」收尾。
+21. 发 GitHub、Release 或上架前，必须等用户明确授权。

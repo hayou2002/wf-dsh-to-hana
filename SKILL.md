@@ -9,6 +9,7 @@ metadata:
 # DSH 插件移植到 Hana
 
 目标：把 DSH 插件里真正有用的能力，按 Hana v2 App 的公开入口重做一遍；不是把 DSH 运行时塞进 Hana。
+> 开工先跑 `py -3 scripts/check_deps.py --bootstrap`：齐全只回一行，缺项按提示装；之后不重复全量检查，真正缺依赖时跑 `--need 名字`。
 
 ## 什么时候用
 

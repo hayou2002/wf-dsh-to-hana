@@ -4,14 +4,8 @@
   "route": "把 DSH 插件/功能移植成 Hana 扩展应用、评估移植可行性、继续维护已移植版本",
   "status": "active",
   "created": "2026-12-01",
-  "updated": "2026-12-04",
+  "updated": "2026-12-06",
   "system": [
-    {
-      "name": "Node.js",
-      "purpose": "运行 DSH 源插件盘点脚本、Hana App 打包与验证",
-      "install": "安装 Node.js 22.19+ 或 24+",
-      "check": "node -v"
-    },
     {
       "name": "Hana 桌面版",
       "purpose": "安装目标 App、打开卡片、验证工具调用与数据落盘",
@@ -30,10 +24,13 @@
       "name": "wf-dsh-plugin",
       "mode": "reference",
       "source": {
-        "kind": "local",
+        "kind": "github",
         "label": "本机目录",
         "root": "shared",
-        "rel": "wf-dsh-plugin"
+        "rel": "wf-dsh-plugin",
+        "repo": "hayou2002/wf-dsh-plugin",
+        "url": "https://github.com/hayou2002/wf-dsh-plugin",
+        "version": "0.0.1"
       },
       "recorded": "2026-12-04",
       "uses": "阶段 1、5：DSH 源插件契约、源审计、Host/Client 能力边界",
@@ -77,10 +74,13 @@
       "name": "wf-hana-app",
       "mode": "reference",
       "source": {
-        "kind": "local",
+        "kind": "github",
         "label": "本机目录",
         "root": "shared",
-        "rel": "wf-hana-app"
+        "rel": "wf-hana-app",
+        "repo": "hayou2002/wf-hana-app",
+        "url": "https://github.com/hayou2002/wf-hana-app",
+        "version": "0.0.14"
       },
       "recorded": "2026-12-04",
       "uses": "阶段 3-8：Hana App 骨架、卡片、打包、验证与发布",
@@ -116,7 +116,7 @@
       }
     }
   ],
-  "env_digest": "cfc7f2d4e366a5a7edaf75990738e4bbcaa347c0b8d4d7d3b71bbb99c22531c6",
+  "env_digest": "396cef3513524e17c49df2a405e598864f89fcfc45561a35de6dee6b8b4e9ba9",
   "scripts": [
     {
       "name": "port_plan",
@@ -127,6 +127,16 @@
       "test": "",
       "target": "",
       "last_verified": "2026-12-04"
+    },
+    {
+      "name": "check_deps",
+      "purpose": "开工前检查技能路径、系统依赖和来源完整性；可随工作流分发",
+      "kind": "detector",
+      "lang": "python",
+      "entry": "scripts/check_deps.py",
+      "test": "",
+      "target": "",
+      "last_verified": "2026-12-06"
     }
   ],
   "history": [

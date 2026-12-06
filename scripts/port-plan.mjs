@@ -14,7 +14,7 @@
  *
  * 最后验证：2026-12-04，Node 24.13.1。
  * 验证用例：
- *   node port-plan.mjs scan --plugin "C:\Users\Administrator\.agents\skills\wf-dsh-plugin\vendor\dsh-plugin-authoring\template"
+ *   node port-plan.mjs scan --plugin "%USERPROFILE%\.agents\skills\wf-dsh-plugin\vendor\dsh-plugin-authoring\template"
  *   node port-plan.mjs check --plan <work>\port-plan.json --app <Hana App 目录>
  *
  * 脚本不打印任何密钥值；只报告「发现几处疑似明文密钥」。
